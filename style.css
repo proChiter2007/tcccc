@@ -1,0 +1,201 @@
+@import url('https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700&display=swap');
+
+body {
+    font-family: 'Nunito', sans-serif;
+    
+    background: linear-gradient(135deg, #fdfbfb 0%, #ebedee 100%);
+    background-color: #fff0f5; /* Lavender Blush fallback */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    margin: 0;
+    color: #5d5d5d;
+}
+
+.container {
+    background: rgba(255, 255, 255, 0.95);
+    padding: 2.5rem;
+    border-radius: 30px;
+    box-shadow: 0 10px 25px rgba(255, 182, 193, 0.4); /* Розовая тень */
+    width: 100%;
+    max-width: 450px;
+    border: 2px solid #fff;
+    transition: transform 0.3s ease;
+}
+
+.container:hover {
+    transform: translateY(-5px);
+}
+
+h1 {
+    text-align: center;
+    color: #ff8fa3; 
+    margin-bottom: 1.5rem;
+    font-size: 2rem;
+    text-shadow: 2px 2px 0px #fff0f5;
+}
+
+/* Группа инпутов */
+.input-group {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    margin-bottom: 20px;
+}
+
+input {
+    padding: 12px 20px;
+    border: 2px solid #ffd1dc; /* Пастельно-розовая рамка */
+    border-radius: 20px;
+    font-size: 16px;
+    font-family: 'Nunito', sans-serif;
+    outline: none;
+    transition: all 0.3s ease;
+    background-color: #fff9fb;
+    color: #666;
+}
+
+input::placeholder {
+    color: #ffb7c5;
+}
+
+input:focus {
+    border-color: #ff8fa3;
+    box-shadow: 0 0 8px rgba(255, 143, 163, 0.3);
+    background-color: #fff;
+}
+
+button {
+    padding: 12px;
+    background: linear-gradient(45deg, #ff9a9e 0%, #fad0c4 99%, #fad0c4 100%);
+    color: white;
+    border: none;
+    border-radius: 20px;
+    cursor: pointer;
+    font-size: 16px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 15px rgba(255, 154, 158, 0.4);
+}
+
+button:hover {
+    transform: scale(1.05);
+    box-shadow: 0 6px 20px rgba(255, 154, 158, 0.6);
+    background: linear-gradient(45deg, #ff8fa3 0%, #ffc3a0 100%);
+}
+
+button:active {
+    transform: scale(0.95);
+}
+
+/*  ошибка */
+.error-message {
+    color: #ff6b6b;
+    background-color: #ffecec;
+    padding: 10px;
+    border-radius: 15px;
+    margin-bottom: 15px;
+    display: none;
+    text-align: center;
+    font-size: 0.9rem;
+    border: 1px dashed #ff9a9e;
+    animation: shake 0.4s ease-in-out;
+}
+
+/* Анимка  для ошибки */
+@keyframes shake {
+    0%, 100% { transform: translateX(0); }
+    25% { transform: translateX(-5px); }
+    75% { transform: translateX(5px); }
+}
+
+.stats {
+    margin-top: 10px;
+    font-weight: 700;
+    color: #ffb7c5;
+    text-align: right;
+    font-size: 0.9rem;
+}
+
+.stats span {
+    color: #ff8fa3;
+    font-size: 1.1rem;
+    background: #fff0f5;
+    padding: 2px 8px;
+    border-radius: 10px;
+    margin-left: 5px;
+}
+
+.books-list {
+    margin-top: 25px;
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    max-height: 400px;
+    overflow-y: auto;
+    padding-right: 5px;
+}
+
+
+.books-list::-webkit-scrollbar {
+    width: 6px;
+}
+.books-list::-webkit-scrollbar-track {
+    background: #f1f1f1; 
+    border-radius: 10px;
+}
+.books-list::-webkit-scrollbar-thumb {
+    background: #ffd1dc; 
+    border-radius: 10px;
+}
+.books-list::-webkit-scrollbar-thumb:hover {
+    background: #ff8fa3; 
+}
+
+/* Карточка книги */
+.book-card {
+    background: #fff;
+    border: 2px solid #f0f0f0;
+    border-left: 6px solid #ffb7c5; /* Розовый акцент слева */
+    padding: 15px 20px;
+    border-radius: 20px;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.03);
+    animation: popIn 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    position: relative;
+    overflow: hidden;
+}
+
+/* Декоративный элемент на карточке */
+.book-card::before {
+    content: '📖';
+    position: absolute;
+    right: 15px;
+    top: 15px;
+    font-size: 1.5rem;
+    opacity: 0.2;
+}
+
+.book-card h3 {
+    margin: 0 0 5px 0;
+    color: #6c5ce7; /* Мягкий фиолетовый для заголовка */
+    font-size: 1.1rem;
+}
+
+.book-card p {
+    margin: 3px 0;
+    color: #a29bfe;
+    font-size: 0.9em;
+}
+
+.book-card small {
+    color: #dcdde1;
+    font-size: 0.75em;
+}
+
+/* Анимация появления карточки */
+@keyframes popIn {
+    from { opacity: 0; transform: scale(0.8) translateY(20px); }
+    to { opacity: 1; transform: scale(1) translateY(0); }
+}
